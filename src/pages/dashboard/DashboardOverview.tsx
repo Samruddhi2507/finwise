@@ -1,5 +1,5 @@
 import { useLocation, Navigate } from 'react-router-dom'
-import { ArrowDownRight, BriefcaseBusiness, CircleDollarSign, CreditCard, FileText, PiggyBank, TrendingUp, Wallet } from 'lucide-react'
+import { ArrowDownRight, CircleDollarSign, CreditCard, FileText, PiggyBank, TrendingUp, Wallet } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { businessDemoData, personalDemoData, type DemoInvoice, type DemoTransaction, type Workspace } from '../../data/demoFinanceData'
 import { Badge } from '../../components/ui/Badge'
@@ -9,6 +9,7 @@ import { DataTable, type Column } from '../../components/ui/DataTable'
 import { BusinessRevenueChart, ExpenseBreakdownChart, PersonalIncomeExpenseChart } from '../../components/dashboard/DashboardCharts'
 import { DashboardLayout } from '../../components/dashboard/DashboardLayout'
 import { MetricCard } from '../../components/dashboard/MetricCard'
+import { AnalyticsModule, BudgetsModule, CustomersModule, InvoicesModule, SavingsGoalsModule, TransactionsModule } from './FinanceModules'
 
 function money(amount: number) { return amount.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }) }
 
@@ -65,18 +66,13 @@ function BusinessOverview() {
   </div>
 }
 
-function SavingsGoals() {
-  const goals = [{ name: 'Emergency fund', saved: 7800, target: 10000, color: 'bg-emerald-600' }, { name: 'Summer travel', saved: 2150, target: 3500, color: 'bg-sky-500' }, { name: 'New laptop', saved: 960, target: 1800, color: 'bg-violet-500' }]
-  return <Card padding="sm"><PanelHeading title="Your savings goals" description="Progress from sample personal finance data" />{goals.map((goal) => <div key={goal.name} className="border-t border-line py-5 first:border-0"><div className="mb-2 flex items-center justify-between"><span className="font-semibold text-ink-900">{goal.name}</span><span className="text-xs tabular-nums text-ink-500">{money(goal.saved)} of {money(goal.target)}</span></div><div className="h-2 overflow-hidden rounded-full bg-canvas"><div className={`h-full rounded-full ${goal.color}`} style={{ width: `${goal.saved / goal.target * 100}%` }} /></div><p className="mt-2 text-right text-xs font-semibold text-ink-500">{Math.round(goal.saved / goal.target * 100)}% saved</p></div>)}</Card>
-}
-
 function SectionContent({ workspace, section }: { workspace: Workspace; section: string }) {
-  if (section === 'transactions') return <Card padding="sm"><PanelHeading title="Transactions" description={`${workspace === 'personal' ? 'Personal' : 'Business'} workspace sample activity`} /><DataTable columns={transactionColumns} rows={workspace === 'personal' ? personalDemoData.transactions : businessDemoData.transactions} /></Card>
-  if (section === 'budgets') return <BudgetProgress />
-  if (section === 'savings-goals') return <SavingsGoals />
-  if (section === 'customers') return <CustomerOverview />
-  if (section === 'invoices') return <Card padding="sm"><PanelHeading title="Invoices" description="Business workspace billing · demo data" /><DataTable columns={invoiceColumns} rows={businessDemoData.invoices} /></Card>
-  if (section === 'analytics') return workspace === 'personal' ? <div className="grid gap-4 xl:grid-cols-2"><PersonalIncomeExpenseChart /><ExpenseBreakdownChart /></div> : <BusinessRevenueChart />
+  if (section === 'transactions') return <TransactionsModule workspace={workspace} />
+  if (section === 'budgets') return <BudgetsModule />
+  if (section === 'savings-goals') return <SavingsGoalsModule />
+  if (section === 'customers') return <CustomersModule />
+  if (section === 'invoices') return <InvoicesModule />
+  if (section === 'analytics') return <AnalyticsModule workspace={workspace} />
   return null
 }
 
