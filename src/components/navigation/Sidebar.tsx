@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { Activity, ArrowLeftRight, Bell, BriefcaseBusiness, ChevronDown, CircleHelp, CreditCard, LayoutDashboard, Menu, Settings2, Wallet, X } from 'lucide-react'
 
 const links = [
-  { label: 'Overview', to: '/', icon: LayoutDashboard },
+  { label: 'Design system', to: '/design-system', icon: LayoutDashboard },
   { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight },
   { label: 'Accounts', to: '/accounts', icon: Wallet },
   { label: 'Cards', to: '/cards', icon: CreditCard },
